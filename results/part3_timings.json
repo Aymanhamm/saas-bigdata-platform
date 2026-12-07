@@ -1,0 +1,9 @@
+{
+  "ca_ville_dataframe": 0.596,
+  "ca_ville_sql": 0.514,
+  "ca_categorie_ville_join": 0.375,
+  "distance_band_udf_python": 9.773,
+  "distance_band_when_otherwise": 6.16,
+  "ecriture_parquet_silver": 52.82,
+  "ca_categorie_ville_sortmergejoin": 0.271
+}

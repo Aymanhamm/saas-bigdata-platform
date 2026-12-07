@@ -1,0 +1,7 @@
+
+Consumer group 'orders-pipeline' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+orders-pipeline orders          0          13252           13502           250             -               -               -
+orders-pipeline orders          1          13519           13775           256             -               -               -
+orders-pipeline orders          2          13602           13837           235             -               -               -

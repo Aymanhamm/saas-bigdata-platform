@@ -1,0 +1,15 @@
+# donnees generees (regenerables avec producer.py / generate_graph_data.py)
+data/orders_history.jsonl
+# sorties des jobs : a garder localement pour le rapport, commiter seulement les finales si souhaite
+results/*.jsonl
+results/*.log
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.next/
+dashboard/public/data/*.json
+spark-warehouse/
+metastore_db/
+derby.log

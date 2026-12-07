@@ -1,0 +1,189 @@
+name: saas-bigdata
+
+x-spark-common: &spark-common
+  build:
+    context: ./docker/spark
+  image: saas-bigdata/spark:3.5.3
+  user: root
+  volumes:
+    - ./:/workspace
+    - spark-events:/opt/spark-events
+    - ./docker/spark/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro   # modifiable sans reconstruire l'image
+  networks: [bigdata]
+
+services:
+  # ---------------------------------------------------------------- Kafka (KRaft, sans ZooKeeper)
+  kafka:
+    image: apache/kafka:3.8.1
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "9094:9094"          # acces depuis Windows (producer lance sur l'hote)
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    user: "0"                # le volume nomme est cree en root
+    volumes:
+      - kafka-data:/var/lib/kafka/data   # journal Kafka persistant : la source reste rejouable apres redemarrage
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    networks: [bigdata]
+
+  kafka-init:
+    image: apache/kafka:3.8.1
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+          --topic orders --partitions 3 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic orders
+    restart: "no"
+    networks: [bigdata]
+
+  # ---------------------------------------------------------------- MinIO (S3) + client mc
+  minio:
+    # minio/minio n'est plus publie sur Docker Hub : image Bitnami (serveur minio + client mc)
+    image: bitnamilegacy/minio:latest
+    container_name: minio
+    hostname: minio
+    user: root
+    entrypoint: ["/opt/bitnami/minio/bin/minio", "server", "/data", "--console-address", ":9001"]
+    ports:
+      - "9000:9000"          # API S3
+      - "9001:9001"          # console web
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [bigdata]
+
+  mc:
+    image: bitnamilegacy/minio:latest
+    container_name: mc
+    user: root
+    environment:
+      PATH: /opt/bitnami/minio-client/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    depends_on:
+      minio:
+        condition: service_healthy
+    volumes:
+      - ./data:/data
+      - ./scripts:/scripts
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until mc alias set local http://minio:9000 minioadmin minioadmin; do sleep 2; done
+        mc mb --ignore-existing local/lake
+        mc cp /data/restaurants.json local/lake/bronze/ref/restaurants.json
+        echo "bucket lake pret"
+        tail -f /dev/null
+    networks: [bigdata]
+
+  # ---------------------------------------------------------------- Spark standalone : 1 Master + 2 Workers
+  spark-master:
+    <<: *spark-common
+    container_name: bd-spark-master   # nom distinct d'un eventuel ancien conteneur "spark-master"
+    hostname: spark-master
+    entrypoint: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+                 "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "8090:8080"          # UI Master (8080 dans le conteneur ; 8090 cote Windows car 8080 est souvent occupe)
+      - "7077:7077"
+
+  spark-worker-1:
+    <<: *spark-common
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    depends_on: [spark-master]
+    environment:
+      SPARK_WORKER_CORES: 2
+      SPARK_WORKER_MEMORY: 1536m
+    entrypoint: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+                 "--webui-port", "8081", "spark://spark-master:7077"]
+    ports:
+      - "8081:8081"
+
+  spark-worker-2:
+    <<: *spark-common
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    depends_on: [spark-master]
+    environment:
+      SPARK_WORKER_CORES: 2
+      SPARK_WORKER_MEMORY: 1536m
+    entrypoint: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+                 "--webui-port", "8081", "spark://spark-master:7077"]
+    ports:
+      - "8082:8081"
+
+  spark-history:
+    <<: *spark-common
+    container_name: spark-history
+    hostname: spark-history
+    depends_on: [spark-master]
+    entrypoint: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+    ports:
+      - "18080:18080"        # UI History Server (DAG des applications terminees)
+
+  # ---------------------------------------------------------------- Jupyter (driver PySpark / spark-shell Scala)
+  jupyter:
+    <<: *spark-common
+    container_name: jupyter
+    hostname: jupyter
+    depends_on: [spark-master, kafka, minio]
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      LAKE: s3a://lake
+    entrypoint: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root",
+                 "--ServerApp.token=", "--ServerApp.password=", "--notebook-dir=/workspace"]
+    ports:
+      - "8888:8888"          # JupyterLab
+      - "4040-4045:4040-4045" # Spark UI des applications en cours
+
+  # ---------------------------------------------------------------- Dashboard Next.js (optionnel : --profile dashboard)
+  dashboard:
+    build:
+      context: ./dashboard
+    container_name: dashboard
+    profiles: ["dashboard"]
+    volumes:
+      - ./dashboard/public/data:/app/public/data
+    ports:
+      - "3000:3000"
+    networks: [bigdata]
+
+volumes:
+  kafka-data:
+  minio-data:
+  spark-events:
+
+networks:
+  bigdata:
+    name: bigdata
