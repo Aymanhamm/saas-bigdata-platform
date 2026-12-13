@@ -1,0 +1,734 @@
+{
+  "focus": "acme:u:0007",
+  "nodes": [
+    {
+      "id": "acme:r:analyst",
+      "type": "role",
+      "x": -0.2612,
+      "y": 0.1105
+    },
+    {
+      "id": "acme:res:005",
+      "type": "resource",
+      "x": -0.7016,
+      "y": 0.5342
+    },
+    {
+      "id": "acme:res:008",
+      "type": "resource",
+      "x": 0.51,
+      "y": 0.8938
+    },
+    {
+      "id": "acme:res:019",
+      "type": "resource",
+      "x": -0.6785,
+      "y": -0.6834
+    },
+    {
+      "id": "acme:res:020",
+      "type": "resource",
+      "x": -0.9466,
+      "y": -0.1525
+    },
+    {
+      "id": "acme:res:022",
+      "type": "resource",
+      "x": -0.9664,
+      "y": 0.0385
+    },
+    {
+      "id": "acme:res:029",
+      "type": "resource",
+      "x": 0.6444,
+      "y": -0.6518
+    },
+    {
+      "id": "acme:res:032",
+      "type": "resource",
+      "x": 0.8655,
+      "y": 0.233
+    },
+    {
+      "id": "acme:res:033",
+      "type": "resource",
+      "x": -0.9241,
+      "y": 0.3088
+    },
+    {
+      "id": "acme:res:034",
+      "type": "resource",
+      "x": -0.8373,
+      "y": -0.2634
+    },
+    {
+      "id": "acme:res:037",
+      "type": "resource",
+      "x": -0.6298,
+      "y": 0.6767
+    },
+    {
+      "id": "acme:r:developer",
+      "type": "role",
+      "x": -0.009,
+      "y": 0.1194
+    },
+    {
+      "id": "acme:res:003",
+      "type": "resource",
+      "x": 0.0886,
+      "y": 0.9325
+    },
+    {
+      "id": "acme:res:010",
+      "type": "resource",
+      "x": -0.3193,
+      "y": -0.858
+    },
+    {
+      "id": "acme:res:011",
+      "type": "resource",
+      "x": -0.1561,
+      "y": 0.9746
+    },
+    {
+      "id": "acme:res:021",
+      "type": "resource",
+      "x": 1.0,
+      "y": 0.1535
+    },
+    {
+      "id": "acme:res:023",
+      "type": "resource",
+      "x": 0.7564,
+      "y": 0.6937
+    },
+    {
+      "id": "acme:res:027",
+      "type": "resource",
+      "x": -0.1595,
+      "y": -0.9379
+    },
+    {
+      "id": "acme:res:040",
+      "type": "resource",
+      "x": 0.3741,
+      "y": 0.7511
+    },
+    {
+      "id": "acme:res:042",
+      "type": "resource",
+      "x": 0.0015,
+      "y": -0.9028
+    },
+    {
+      "id": "acme:r:billing_manager",
+      "type": "role",
+      "x": -0.3083,
+      "y": -0.3155
+    },
+    {
+      "id": "acme:res:004",
+      "type": "resource",
+      "x": -0.7367,
+      "y": -0.5307
+    },
+    {
+      "id": "acme:r:hr_manager",
+      "type": "role",
+      "x": -0.0705,
+      "y": 0.0245
+    },
+    {
+      "id": "acme:res:002",
+      "type": "resource",
+      "x": 0.5164,
+      "y": -0.7371
+    },
+    {
+      "id": "acme:res:025",
+      "type": "resource",
+      "x": -0.8709,
+      "y": 0.1504
+    },
+    {
+      "id": "acme:r:devops",
+      "type": "role",
+      "x": 0.0871,
+      "y": 0.0739
+    },
+    {
+      "id": "acme:res:009",
+      "type": "resource",
+      "x": 0.1717,
+      "y": -0.9356
+    },
+    {
+      "id": "acme:res:013",
+      "type": "resource",
+      "x": 0.27,
+      "y": -0.8099
+    },
+    {
+      "id": "acme:res:014",
+      "type": "resource",
+      "x": 0.2789,
+      "y": 0.9022
+    },
+    {
+      "id": "acme:res:016",
+      "type": "resource",
+      "x": 0.6019,
+      "y": 0.7212
+    },
+    {
+      "id": "acme:res:026",
+      "type": "resource",
+      "x": -0.2468,
+      "y": 0.8678
+    },
+    {
+      "id": "acme:res:028",
+      "type": "resource",
+      "x": -0.4247,
+      "y": 0.7696
+    },
+    {
+      "id": "acme:res:030",
+      "type": "resource",
+      "x": -0.3875,
+      "y": -0.7291
+    },
+    {
+      "id": "acme:r:admin",
+      "type": "role",
+      "x": -0.003,
+      "y": -0.0258
+    },
+    {
+      "id": "acme:res:001",
+      "type": "resource",
+      "x": 0.9231,
+      "y": -0.4292
+    },
+    {
+      "id": "acme:res:006",
+      "type": "resource",
+      "x": 0.7917,
+      "y": 0.4874
+    },
+    {
+      "id": "acme:res:007",
+      "type": "resource",
+      "x": 0.8342,
+      "y": -0.3415
+    },
+    {
+      "id": "acme:res:012",
+      "type": "resource",
+      "x": 0.4192,
+      "y": -0.8693
+    },
+    {
+      "id": "acme:res:017",
+      "type": "resource",
+      "x": -0.8732,
+      "y": -0.4423
+    },
+    {
+      "id": "acme:res:018",
+      "type": "resource",
+      "x": -0.5375,
+      "y": -0.821
+    },
+    {
+      "id": "acme:res:024",
+      "type": "resource",
+      "x": -0.8244,
+      "y": 0.4466
+    },
+    {
+      "id": "acme:res:035",
+      "type": "resource",
+      "x": -0.5303,
+      "y": 0.8674
+    },
+    {
+      "id": "acme:res:036",
+      "type": "resource",
+      "x": 0.8778,
+      "y": -0.1699
+    },
+    {
+      "id": "acme:res:038",
+      "type": "resource",
+      "x": 0.7582,
+      "y": -0.5452
+    },
+    {
+      "id": "acme:res:039",
+      "type": "resource",
+      "x": 0.9152,
+      "y": 0.4669
+    },
+    {
+      "id": "acme:res:041",
+      "type": "resource",
+      "x": 0.9194,
+      "y": -0.0146
+    },
+    {
+      "id": "acme:u:0007",
+      "type": "user",
+      "x": -0.2021,
+      "y": -0.0315
+    }
+  ],
+  "edges": [
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:005",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:008",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:019",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:020",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:022",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:029",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:032",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:033",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:034",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:analyst",
+      "dst": "acme:res:037",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:003",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:005",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:010",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:011",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:020",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:021",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:022",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:023",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:027",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:032",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:040",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:developer",
+      "dst": "acme:res:042",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:billing_manager",
+      "dst": "acme:res:004",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:billing_manager",
+      "dst": "acme:res:020",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:billing_manager",
+      "dst": "acme:res:029",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:billing_manager",
+      "dst": "acme:res:037",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:billing_manager",
+      "dst": "acme:res:042",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:hr_manager",
+      "dst": "acme:res:002",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:hr_manager",
+      "dst": "acme:res:019",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:hr_manager",
+      "dst": "acme:res:023",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:hr_manager",
+      "dst": "acme:res:025",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:004",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:008",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:009",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:011",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:013",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:014",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:016",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:019",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:023",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:026",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:028",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:030",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:032",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:devops",
+      "dst": "acme:res:042",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:001",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:003",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:005",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:006",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:007",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:008",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:009",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:010",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:011",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:012",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:013",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:016",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:017",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:018",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:019",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:020",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:022",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:024",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:025",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:026",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:027",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:028",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:029",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:030",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:032",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:033",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:035",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:036",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:037",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:038",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:039",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:041",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:r:admin",
+      "dst": "acme:res:042",
+      "rel": "CAN_ACCESS"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:r:developer",
+      "rel": "HAS_ROLE"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:res:011",
+      "rel": "ACCESSED"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:res:042",
+      "rel": "ACCESSED"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:res:022",
+      "rel": "ACCESSED"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:res:040",
+      "rel": "ACCESSED"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:res:027",
+      "rel": "ACCESSED"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:r:admin",
+      "rel": "HAS_ROLE"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:r:devops",
+      "rel": "HAS_ROLE"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:r:billing_manager",
+      "rel": "HAS_ROLE"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:r:hr_manager",
+      "rel": "HAS_ROLE"
+    },
+    {
+      "src": "acme:u:0007",
+      "dst": "acme:r:analyst",
+      "rel": "HAS_ROLE"
+    }
+  ]
+}

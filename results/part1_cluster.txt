@@ -1,0 +1,8 @@
+Spark version       : 3.5.3
+Master              : spark://spark-master:7077
+appName             : P1-cluster-check
+applicationId       : app-20261206215126-0000
+defaultParallelism  : 4
+Driver + executors  : ['172.22.0.6:45097', '172.22.0.6:45607', '172.22.0.8:42895', '172.22.0.8:44557', 'jupyter:37513']
+Repartition du job  : [('spark-worker-1', 500000), ('spark-worker-2', 500000)]
+Contenu de s3a://lake/   : ['s3a://lake/bronze']

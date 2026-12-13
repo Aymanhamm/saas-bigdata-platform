@@ -1,0 +1,208 @@
+===== explain(True) - jointure par defaut (restaurants < 10 Mo => broadcast) =====
+== Parsed Logical Plan ==
+'Join UsingJoin(Inner, [restaurant_id])
+:- Filter (status#4 = DELIVERED)
+:  +- Deduplicate [order_id#0, status#4]
+:     +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
++- Project [restaurant_id#20, name#21, category#23]
+   +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Analyzed Logical Plan ==
+restaurant_id: string, order_id: string, customer_id: string, city: string, status: string, amount_mad: double, items_count: int, distance_km: double, courier_id: string, event_time: timestamp, name: string, category: string
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, category#23]
++- Join Inner, (restaurant_id#1 = restaurant_id#20)
+   :- Filter (status#4 = DELIVERED)
+   :  +- Deduplicate [order_id#0, status#4]
+   :     +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
+   +- Project [restaurant_id#20, name#21, category#23]
+      +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Optimized Logical Plan ==
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, category#23]
++- Join Inner, (restaurant_id#1 = restaurant_id#20)
+   :- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))
+   :  +- InMemoryRelation [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9], StorageLevel(disk, memory, deserialized, 1 replicas)
+   :        +- AdaptiveSparkPlan isFinalPlan=true
+               +- == Final Plan ==
+                  SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                  +- *(2) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+                           +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                              +- *(1) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                 +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+               +- == Initial Plan ==
+                  SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                  +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                     +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=14]
+                        +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                           +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                              +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+   +- Project [restaurant_id#20, name#21, category#23]
+      +- Filter isnotnull(restaurant_id#20)
+         +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, category#23]
+   +- BroadcastHashJoin [restaurant_id#1], [restaurant_id#20], Inner, BuildRight, false
+      :- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))
+      :  +- InMemoryTableScan [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9], [isnotnull(status#4), (status#4 = DELIVERED), isnotnull(restaurant_id#1)]
+      :        +- InMemoryRelation [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :              +- AdaptiveSparkPlan isFinalPlan=true
+                        +- == Final Plan ==
+                           SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                           +- *(2) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                              +- ShuffleQueryStage 0
+                                 +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+                                    +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                                       +- *(1) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                          +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+                        +- == Initial Plan ==
+                           SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                           +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                              +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=14]
+                                 +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                                    +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                       +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+      +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1219]
+         +- Filter isnotnull(restaurant_id#20)
+            +- FileScan json [restaurant_id#20,name#21,category#23] Batched: false, DataFilters: [isnotnull(restaurant_id#20)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/ref/restaurants.json], PartitionFilters: [], PushedFilters: [IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,name:string,category:string>
+
+
+
+===== explain(True) - autoBroadcastJoinThreshold=-1 (SortMergeJoin) =====
+== Parsed Logical Plan ==
+'Join UsingJoin(Inner, [restaurant_id])
+:- Filter (status#4 = DELIVERED)
+:  +- Deduplicate [order_id#0, status#4]
+:     +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
++- Project [restaurant_id#20, name#21, category#23]
+   +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Analyzed Logical Plan ==
+restaurant_id: string, order_id: string, customer_id: string, city: string, status: string, amount_mad: double, items_count: int, distance_km: double, courier_id: string, event_time: timestamp, name: string, category: string
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, category#23]
++- Join Inner, (restaurant_id#1 = restaurant_id#20)
+   :- Filter (status#4 = DELIVERED)
+   :  +- Deduplicate [order_id#0, status#4]
+   :     +- Relation [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] json
+   +- Project [restaurant_id#20, name#21, category#23]
+      +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Optimized Logical Plan ==
+Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, category#23]
++- Join Inner, (restaurant_id#1 = restaurant_id#20)
+   :- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))
+   :  +- InMemoryRelation [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9], StorageLevel(disk, memory, deserialized, 1 replicas)
+   :        +- AdaptiveSparkPlan isFinalPlan=true
+               +- == Final Plan ==
+                  SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                  +- *(2) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+                           +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                              +- *(1) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                 +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+               +- == Initial Plan ==
+                  SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                  +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                     +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=14]
+                        +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                           +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                              +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+   +- Project [restaurant_id#20, name#21, category#23]
+      +- Filter isnotnull(restaurant_id#20)
+         +- Relation [restaurant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Project [restaurant_id#1, order_id#0, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, name#21, category#23]
+   +- SortMergeJoin [restaurant_id#1], [restaurant_id#20], Inner
+      :- Sort [restaurant_id#1 ASC NULLS FIRST], false, 0
+      :  +- Exchange hashpartitioning(restaurant_id#1, 8), ENSURE_REQUIREMENTS, [plan_id=1247]
+      :     +- Filter ((isnotnull(status#4) AND (status#4 = DELIVERED)) AND isnotnull(restaurant_id#1))
+      :        +- InMemoryTableScan [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9], [isnotnull(status#4), (status#4 = DELIVERED), isnotnull(restaurant_id#1)]
+      :              +- InMemoryRelation [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :                    +- AdaptiveSparkPlan isFinalPlan=true
+                              +- == Final Plan ==
+                                 SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                                 +- *(2) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=79]
+                                          +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                                             +- *(1) Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                                +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+                              +- == Initial Plan ==
+                                 SortAggregate(key=[order_id#0, status#4], functions=[first(restaurant_id#1, false), first(customer_id#2, false), first(city#3, false), first(amount_mad#5, false), first(items_count#6, false), first(distance_km#7, false), first(courier_id#8, false), first(event_time#9, false)], output=[order_id#0, restaurant_id#34, customer_id#36, city#38, status#4, amount_mad#40, items_count#42, distance_km#44, courier_id#46, event_time#48])
+                                 +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                    +- Exchange hashpartitioning(order_id#0, status#4, 8), ENSURE_REQUIREMENTS, [plan_id=14]
+                                       +- SortAggregate(key=[order_id#0, status#4], functions=[partial_first(restaurant_id#1, false), partial_first(customer_id#2, false), partial_first(city#3, false), partial_first(amount_mad#5, false), partial_first(items_count#6, false), partial_first(distance_km#7, false), partial_first(courier_id#8, false), partial_first(event_time#9, false)], output=[order_id#0, status#4, first#65, valueSet#66, first#67, valueSet#68, first#69, valueSet#70, first#71, valueSet#72, first#73, valueSet#74, first#75, valueSet#76, first#77, valueSet#78, first#79, valueSet#80])
+                                          +- Sort [order_id#0 ASC NULLS FIRST, status#4 ASC NULLS FIRST], false, 0
+                                             +- FileScan json [order_id#0,restaurant_id#1,customer_id#2,city#3,status#4,amount_mad#5,items_count#6,distance_km#7,courier_id#8,event_time#9] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/orders_history.jsonl], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_m...
+      +- Sort [restaurant_id#20 ASC NULLS FIRST], false, 0
+         +- Exchange hashpartitioning(restaurant_id#20, 8), ENSURE_REQUIREMENTS, [plan_id=1248]
+            +- Filter isnotnull(restaurant_id#20)
+               +- FileScan json [restaurant_id#20,name#21,category#23] Batched: false, DataFilters: [isnotnull(restaurant_id#20)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/ref/restaurants.json], PartitionFilters: [], PushedFilters: [IsNotNull(restaurant_id)], ReadSchema: struct<restaurant_id:string,name:string,category:string>
+
+
+
+===== explain('formatted') - UDF Python (noter BatchEvalPython) =====
+== Physical Plan ==
+Union (10)
+:- * Project (3)
+:  +- BatchEvalPython (2)
+:     +- Scan json  (1)
+:- * Project (6)
+:  +- BatchEvalPython (5)
+:     +- Scan json  (4)
++- * Project (9)
+   +- BatchEvalPython (8)
+      +- Scan json  (7)
+
+
+(1) Scan json 
+Output [10]: [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9]
+Batched: false
+Location: InMemoryFileIndex [s3a://lake/bronze/history/orders_history.jsonl]
+ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_mad:double,items_count:int,distance_km:double,courier_id:string,event_time:timestamp>
+
+(2) BatchEvalPython
+Input [10]: [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9]
+Arguments: [distance_band_udf(distance_km#7)#1899], [pythonUDF0#1914]
+
+(3) Project [codegen id : 1]
+Output [11]: [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, pythonUDF0#1914 AS distance_band#1900]
+Input [11]: [order_id#0, restaurant_id#1, customer_id#2, city#3, status#4, amount_mad#5, items_count#6, distance_km#7, courier_id#8, event_time#9, pythonUDF0#1914]
+
+(4) Scan json 
+Output [10]: [order_id#1565, restaurant_id#1566, customer_id#1567, city#1568, status#1569, amount_mad#1570, items_count#1571, distance_km#1572, courier_id#1573, event_time#1574]
+Batched: false
+Location: InMemoryFileIndex [s3a://lake/bronze/history/orders_history.jsonl]
+ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_mad:double,items_count:int,distance_km:double,courier_id:string,event_time:timestamp>
+
+(5) BatchEvalPython
+Input [10]: [order_id#1565, restaurant_id#1566, customer_id#1567, city#1568, status#1569, amount_mad#1570, items_count#1571, distance_km#1572, courier_id#1573, event_time#1574]
+Arguments: [distance_band_udf(distance_km#1572)#1899], [pythonUDF0#1915]
+
+(6) Project [codegen id : 2]
+Output [11]: [order_id#1565, restaurant_id#1566, customer_id#1567, city#1568, status#1569, amount_mad#1570, items_count#1571, distance_km#1572, courier_id#1573, event_time#1574, pythonUDF0#1915 AS distance_band#1912]
+Input [11]: [order_id#1565, restaurant_id#1566, customer_id#1567, city#1568, status#1569, amount_mad#1570, items_count#1571, distance_km#1572, courier_id#1573, event_time#1574, pythonUDF0#1915]
+
+(7) Scan json 
+Output [10]: [order_id#1586, restaurant_id#1587, customer_id#1588, city#1589, status#1590, amount_mad#1591, items_count#1592, distance_km#1593, courier_id#1594, event_time#1595]
+Batched: false
+Location: InMemoryFileIndex [s3a://lake/bronze/history/orders_history.jsonl]
+ReadSchema: struct<order_id:string,restaurant_id:string,customer_id:string,city:string,status:string,amount_mad:double,items_count:int,distance_km:double,courier_id:string,event_time:timestamp>
+
+(8) BatchEvalPython
+Input [10]: [order_id#1586, restaurant_id#1587, customer_id#1588, city#1589, status#1590, amount_mad#1591, items_count#1592, distance_km#1593, courier_id#1594, event_time#1595]
+Arguments: [distance_band_udf(distance_km#1593)#1899], [pythonUDF0#1916]
+
+(9) Project [codegen id : 3]
+Output [11]: [order_id#1586, restaurant_id#1587, customer_id#1588, city#1589, status#1590, amount_mad#1591, items_count#1592, distance_km#1593, courier_id#1594, event_time#1595, pythonUDF0#1916 AS distance_band#1913]
+Input [11]: [order_id#1586, restaurant_id#1587, customer_id#1588, city#1589, status#1590, amount_mad#1591, items_count#1592, distance_km#1593, courier_id#1594, event_time#1595, pythonUDF0#1916]
+
+(10) Union
+
+

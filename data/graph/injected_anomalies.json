@@ -1,0 +1,34 @@
+[
+  {
+    "id": "acme:u:0007",
+    "tenant_id": "acme",
+    "kind": "many_roles"
+  },
+  {
+    "id": "globex:res:013",
+    "tenant_id": "globex",
+    "kind": "access_concentration"
+  },
+  {
+    "id": "initech:u:0012",
+    "tenant_id": "initech",
+    "kind": "cross_tenant"
+  },
+  {
+    "id": "acme:r:support",
+    "tenant_id": "acme",
+    "kind": "cross_tenant"
+  },
+  {
+    "id": "umbrella:u:0021",
+    "tenant_id": "umbrella",
+    "kind": "access_without_permission",
+    "resource": "umbrella:res:001"
+  },
+  {
+    "id": "umbrella:u:0033",
+    "tenant_id": "umbrella",
+    "kind": "access_without_permission",
+    "resource": "umbrella:res:005"
+  }
+]
