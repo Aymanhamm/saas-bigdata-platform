@@ -4,6 +4,8 @@ Projet Écosystème Big Data 2 (EMSI, 5e année, 2026–2027) : analyse quasi te
 (SparkCore, SQL/DataFrames, Structured Streaming), **Delta Lake**, **MinIO**, **GraphFrames** et **GraphX**, avec
 restitution dans un tableau de bord **Next.js**.
 
+Réalisé en binôme par **Ayman HAMMOUCH** et **Jalal ZRIOUAL**.
+
 ```
 producer.py ──► Kafka (topic orders, 3 partitions) ──► Spark Structured Streaming ──► MinIO  lake/
                                                                                     bronze → silver → gold
