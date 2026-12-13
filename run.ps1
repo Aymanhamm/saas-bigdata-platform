@@ -8,6 +8,7 @@
     .\run.ps1 part4 raw,bronze  # (fenetre 2)
     .\run.ps1 part5           # (fenetre 2) pipeline de production
     .\run.ps1 check avant_arret
+    .\run.ps1 delta           # DESCRIBE HISTORY de la table Delta Gold
     .\run.ps1 groups          # kafka-consumer-groups --describe
     .\run.ps1 graph           # Partie 6 complete (generation + GraphFrames + GraphX + comparaison)
     .\run.ps1 export ; .\run.ps1 dashboard
@@ -58,6 +59,7 @@ switch ($Task) {
     $label = if ($Arg) { $Arg } else { "check" }
     Submit "/workspace/jobs/part5_check.py" @("--label", $label)
   }
+  "delta"    { if ($Arg) { Submit "/workspace/jobs/delta_history.py" @($Arg) } else { Submit "/workspace/jobs/delta_history.py" } }
   "groups"   {
     docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --list
     docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group orders-pipeline

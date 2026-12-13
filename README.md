@@ -37,8 +37,11 @@ data/                       restaurants.json (200 lignes), orders_history.jsonl 
 jobs/                       part1..part5 PySpark, streaming_common.py, common.py, export_dashboard.py
 graph/                      generate_graph_data.py, graphframes_analysis.py, graphx_analysis.scala, compare_degrees.py
 dashboard/                  application Next.js
-results/                    sorties texte/markdown/png produites par les jobs (à reprendre dans le rapport)
-docs/rapport.md             trame du rapport (réponses théoriques rédigées + emplacements des captures)
+results/                    sorties texte/markdown/png produites par les jobs
+docs/Rapport_Projet_BigData_SaaS.pdf   rapport (10 pages) ; .docx = version Word
+docs/Soutenance_Projet_BigData_SaaS.pptx  support de soutenance
+docs/captures/              captures d'écran (Spark UI, terminal, dashboard) utilisées dans le rapport
+docs/figures/               schéma d'architecture (make_architecture.py)
 run.ps1                     raccourcis PowerShell pour chaque étape
 ```
 
@@ -49,7 +52,7 @@ run.ps1                     raccourcis PowerShell pour chaque étape
    1 Go libre).
 2. **Au moins 30 Go libres** sur le disque qui héberge Docker (Settings → Resources → Advanced → *Disk image
    location* ; nous l'avons placé sur `D:\DockerData`).
-3. Ports libres : 3000, 4040–4045, 7077, 8081, 8082, 8090, 8888, 9000, 9001, 9094, 18080. L'UI du Master écoute
+3. Ports libres : 3000, 4040–4045, 7077, 8082, 8083, 8090, 8888, 9000, 9001, 9094, 18080. L'UI du Master écoute
    sur 8080 dans le conteneur mais est publiée sur **8090** (8080 est souvent pris par un service Windows).
 4. (Optionnel) Node.js 20 pour lancer le dashboard hors Docker.
 

@@ -131,7 +131,7 @@ services:
     entrypoint: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
                  "--webui-port", "8081", "spark://spark-master:7077"]
     ports:
-      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8083:8081"   # UI worker 1
 
   spark-worker-2:
     <<: *spark-common
